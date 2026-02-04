@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>QuizSpark</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>QuizSpark 🧠</h1>
+
+  <div id="quiz-box">
+    <h2 id="question">Question goes here...</h2>
+
+    <div id="answers">
+      <button onclick="checkAnswer('A')" id="btnA">A</button>
+      <button onclick="checkAnswer('B')" id="btnB">B</button>
+      <button onclick="checkAnswer('C')" id="btnC">C</button>
+      <button onclick="checkAnswer('D')" id="btnD">D</button>
+    </div>
+
+    <p id="result"></p>
+    <p id="score">Score: 0</p>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
+body {
+  font-family: Arial;
+  text-align: center;
+  background: #f0f8ff;
+}
+
+#quiz-box {
+  background: white;
+  width: 400px;
+  margin: auto;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+let questions = [
+  {
+    question: "What is 5 + 3?",
+    answers: ["6", "7", "8", "9"],
+    correct: "C"
+  },
+  {
+    question: "What is 10 - 4?",
+    answers: ["5", "6", "7", "8"],
+    correct: "B"
+  },
+  {
+    question: "What is 3 × 4?",
+    answers: ["7", "10", "12", "14"],
+    correct: "C"
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function showQuestion() {
+  let q = questions[currentQuestion];
+
+  document.getElementById("question").textContent = q.question;
+
+  document.getElementById("btnA").textContent = "A: " + q.answers[0];
+  document.getElementById("btnB").textContent = "B: " + q.answers[1];
+  document.getElementById("btnC").textContent = "C: " + q.answers[2];
+  document.getElementById("btnD").textContent = "D: " + q.answers[3];
+
+  document.getElementById("result").textContent = "";
+}
+
+function checkAnswer(choice) {
+  let q = questions[currentQuestion];
+
+  if (choice === q.correct) {
+    score++;
+    document.getElementById("result").textContent = "✅ Correct!";
+  } else {
+    document.getElementById("result").textContent = "❌ Wrong!";
+  }
+
+  document.getElementById("score").textContent = "Score: " + score;
+
+  currentQuestion++;
+
+  if (currentQuestion < questions.length) {
+    setTimeout(showQuestion, 1000);
+  } else {
+    document.getElementById("question").textContent = "🎉 Quiz Finished!";
+    document.getElementById("answers").style.display = "none";
+  }
+}
+
+showQuestion();
